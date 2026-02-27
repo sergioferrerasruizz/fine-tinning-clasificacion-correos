@@ -118,12 +118,42 @@
     - evaluar
     - guardar el modelo en `models/clasfcorreos`
  
+ ## MLflow UI (Experiment Tracking)
+
+El proyecto incluye tracking de experimentos con MLflow para monitorizar el entrenamiento y comparar modelos.
+
+### Acceder a la UI de MLflow
+
+Para iniciar la interfaz web de MLflow y visualizar los experimentos:
+
+```bash
+cd "c:\Users\sferr\Desktop\Repos-Linkdn-Ensenianza\NLP-Y-MODELOS-DE-LENGUAJE\Fine-Tuning-Clasificacion-Correos"
+python -m mlflow ui --backend-store-uri file:./mlruns --port 5000
+```
+
+Una vez iniciado, abre tu navegador en: **http://localhost:5000**
+
+### Qué encontrarás en MLflow UI
+
+- **Experiments**: Lista de experimentos (ej: `email_classification_distilbert`)
+- **Runs**: Cada ejecución de entrenamiento con métricas detalladas
+- **Parameters**: Configuración del modelo (learning rate, batch size, epochs)
+- **Metrics**: Accuracy, F1, Precision, Recall durante el entrenamiento
+- **Artifacts**: Modelos guardados y logs
+- **Charts**: Visualización comparativa de métricas entre diferentes runs
+
+### Notas importantes
+
+- Asegúrate de haber ejecutado el notebook para generar datos de tracking
+- Los experimentos se guardan en la carpeta `mlruns/`
+- Para detener el servidor MLflow, presiona `Ctrl+C` en la terminal
+
  ## Interfaz (FastAPI + Streamlit)
- 
- La interfaz se compone de:
- 
- - **FastAPI**: expone `POST /predict` y carga el modelo desde `models/clasfcorreos`.
- - **Streamlit**: UI con caja de texto y botón que llama al endpoint.
+
+La interfaz se compone de:
+
+- **FastAPI**: expone `POST /predict` y carga el modelo desde `models/clasfcorreos`.
+- **Streamlit**: UI con caja de texto y botón que llama al endpoint.
 
 ### Opción 1: Ejecutar todo automáticamente (recomendado)
 
